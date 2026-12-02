@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parchino Demo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#E9DFC9;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Vazirmatn,Tahoma,'Segoe UI',sans-serif;color:#33402E}
+#app{width:390px;height:844px;max-width:100%;max-height:calc(100vh - 32px);background:#F5EFE0;border-radius:36px;box-shadow:0 14px 40px rgba(51,64,46,.22);overflow:hidden;position:relative}
+.scr{position:absolute;inset:0;padding:28px 22px 26px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;animation:in .35s ease}
+.scr::-webkit-scrollbar{width:0}
+@keyframes in{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.up{animation:up .4s ease both}
+.q .up{animation:none}
+.r{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rs{justify-content:flex-start}
+.c{display:flex;flex-direction:column;gap:2px}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}
+.logo b{width:36px;height:36px;border-radius:12px;background:#9CAF88;color:#26301F;display:flex;align-items:center;justify-content:center}
+.step{font-size:13px;color:#5F6B55;background:#E9DFC9;padding:6px 12px;border-radius:999px}
+.back{border:0;background:none;font:inherit;font-size:14px;color:#5F6B55;cursor:pointer;padding:0;width:fit-content}
+h1{font-size:22px;margin:0;line-height:1.5}
+.sub{font-size:14px;color:#5F6B55;line-height:1.7}
+.card{display:flex;align-items:center;gap:14px;padding:12px;border-radius:20px;background:#FBF8EF;border:2px solid transparent;cursor:pointer;transition:.2s;flex:none}
+.card:hover{background:#fff}
+.card.sel{border-color:#9CAF88}
+.card.dis{opacity:.6}
+.static{cursor:default}.static:hover{background:#FBF8EF}
+.col{flex-direction:column;align-items:stretch;gap:10px}
+.sw{width:56px;height:56px;border-radius:14px;flex:none}
+.t{font-size:15px;font-weight:700}
+.d{font-size:12px;color:#5F6B55;line-height:1.7}
+.p{font-size:18px;font-weight:800}
+.tag{font-size:11px;font-weight:700;color:#26301F;background:#9CAF88;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.ok{font-size:12px;font-weight:700;color:#2F4A2A;background:#DDE6D2;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.low{font-size:12px;font-weight:700;color:#7A4A3E;background:#F3DDD6;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.chip{font-size:12px;background:#E9DFC9;padding:5px 10px;border-radius:999px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font:inherit;font-size:13px;background:#E9DFC9;color:inherit;border:0;padding:8px 14px;border-radius:999px;cursor:pointer}
+.pill.on{background:#9CAF88;font-weight:700}
+.pill.dng{background:#F3DDD6;color:#7A4A3E}
+.av{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+.btn{margin-top:auto;min-height:54px;flex:none;border:0;border-radius:18px;background:#9CAF88;color:#26301F;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;transition:.2s;width:100%}
+.btn:hover{background:#8DA278}
+.btn:disabled{background:#D9C8AE;color:#8A8070;cursor:not-allowed}
+.btn2{background:#E9DFC9;margin-top:0}
+.drop{border:2px dashed #9CAF88;border-radius:24px;padding:26px 16px;background:#FBF8EF;align-items:center;text-align:center;gap:10px;flex:none}
+.photo{width:100%;height:230px;object-fit:cover;border-radius:24px;display:block;background:#E8CFC7}
+.spin{width:30px;height:30px;border:4px solid #F5EFE0;border-top-color:#9CAF88;border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.dot{width:22px;height:22px;border-radius:50%;background:#E9DFC9;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;color:#26301F;transition:.4s}
+.dot.done{background:#9CAF88}
+.dot.now{background:#E8CFC7;border:2px solid #9CAF88}
+.hero{align-items:center;gap:10px;padding:20px 16px;border-radius:24px;background:#DDE6D2;text-align:center}
+.note{font-size:11px;color:#7A5E1E;background:#F6EBCB;padding:8px 12px;border-radius:12px;line-height:1.7}
+.row{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.7}
+.row i{font-style:normal;color:#5F6B55;min-width:62px;font-size:12px}
+.hd{font-size:14px;font-weight:700;margin-top:2px}
+.work{width:84px;height:104px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:none;font-size:10px;color:#4F4A44}
+.scroll-x{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.scroll-x::-webkit-scrollbar{height:0}
+.rev{padding:10px 12px;border-radius:14px;background:#F5EFE0;font-size:12px;line-height:1.7}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<input type="file" id="pick" accept="image/*" style="display:none">
+<script>
+var FA='۰۱۲۳۴۵۶۷۸۹';
+function fa(n){return String(n).replace(/\d/g,function(d){return FA[d]})}
+function money(n){return fa(String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'٬'))+' تومان'}
+function dress(c,w){return '<svg viewBox="0 0 60 80" width="'+(w||40)+'" fill="none"><path d="M22 6 L30 14 L38 6 L42 28 L52 74 L8 74 L18 28 Z" fill="'+c+'" stroke="#33402E" stroke-width="1.6" stroke-linejoin="round"/><path d="M18 28 L42 28" stroke="#33402E" stroke-width="1.2"/></svg>'}
+function person(bg){return '<div class="av" style="background:'+bg+'"><svg viewBox="0 0 52 52" width="52" height="52"><circle cx="26" cy="20" r="9" fill="#F5EFE0"/><path d="M8 50 C8 35 44 35 44 50 Z" fill="#F5EFE0"/></svg></div>'}
+var SAMPLE='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><rect width="300" height="400" fill="#E8CFC7"/><path d="M110 40 L150 80 L190 40 L210 150 L255 370 L45 370 L90 150 Z" fill="#F5EFE0" stroke="#33402E" stroke-width="4" stroke-linejoin="round"/><path d="M90 150 L210 150" stroke="#9CAF88" stroke-width="8"/></svg>');
+
+var fabrics=[
+ {n:'کتان نرم',d:'خنک، روی‌پا خوش‌ریز، مناسب فصل گرم',c:'#B9C7A8',f:1,tag:'بهترین انتخاب'},
+ {n:'کرپ ابریشم',d:'درخشان و سبک، مناسب مجلسی',c:'#E6D9C0',f:2.2},
+ {n:'ململ پنبه‌ای',d:'سبک و راحت، مناسب هر روز',c:'#DDB9B0',f:0.7}
+];
+var stores=[
+ {n:'پارچه‌ی ریحان',addr:'تهران، بازار پارچه‌فروشان، پلاک ۱۲',ph:'۰۲۱-۰۰۰۰-۰۰۰۱',ig:'@reyhan.fabric',yrs:12,about:'تخصص ما پارچه‌های طبیعی و خنک است؛ کتان، ململ و ویسکوز با رنگ‌های ملایم و کیفیت ثابت.',types:['کتان نرم','ململ پنبه‌ای','ویسکوز','کرپ ابریشم'],r:'۴٫۸',cnt:'۱۲۴',p:480000,m:40,rev:['«پارچه دقیقاً مثل عکس بود و سریع ارسال شد.» (سارا ا.)','«برای پیراهن تابستانی عالی بود.» (نگار م.)']},
+ {n:'پارچه‌ی نرگس',addr:'تهران، خیابان ولیعصر، پلاک ۴۰',ph:'۰۲۱-۰۰۰۰-۰۰۰۲',ig:'@narges.fabric',yrs:8,about:'تخصص ما پارچه‌های مجلسی و درخشان است؛ ابریشم، کرپ و ساتن، با ارسال سریع.',types:['کرپ ابریشم','ساتن','کتان نرم','تور'],r:'۴٫۷',cnt:'۹۸',fast:1,p:520000,m:15,rev:['«ابریشمشان نرم و باکیفیت است.» (مهدیه ر.)','«بسته‌بندی تمیز و تحویل در یک روز.» (الهام ک.)']},
+ {n:'پارچه‌ی یاس',addr:'تهران، خیابان ستارخان، پلاک ۲۵',ph:'۰۲۱-۰۰۰۰-۰۰۰۳',ig:'@yas.fabric',yrs:5,about:'پارچه‌های پنبه‌ای و روزمره با قیمت مناسب، مخصوص دوخت لباس هر روز.',types:['ململ پنبه‌ای','کتان نرم','نخی'],r:'۴٫۴',cnt:'۵۶',p:490000,m:2,rev:['«قیمت مناسب و رنگ‌های قشنگ.» (ریحانه ص.)']}
+];
+var tailors=[
+ {n:'خانم رها',s:'پیراهن و لباس مجلسی',yrs:14,skills:['دوخت پیراهن','لباس مجلسی','تنظیم سایز','دوخت سفارشی'],area:'تهران، مناطق ۱ تا ۶',ph:'۰۹۱۲-۰۰۰-۰۰۰۱',ig:'@raha.tailor',r:'۴٫۹',cnt:'۸۶',days:7,c:'#E8CFC7',best:1,work:['#9CAF88','#E8CFC7','#D9C8AE'],rev:['«دقیقاً همان مدل عکس را دوخت و اندازه عالی بود.» (سارا ا.)','«تحویل سر موقع و کار تمیز.» (نگار م.)']},
+ {n:'خانم مهسا',s:'لباس روزمره و مانتو',yrs:9,skills:['مانتو','پیراهن روزمره','اصلاح لباس'],area:'تهران، مناطق ۳ تا ۸',ph:'۰۹۱۲-۰۰۰-۰۰۰۲',ig:'@mahsa.tailor',r:'۴٫۷',cnt:'۶۳',days:10,c:'#DDE6D2',work:['#D9C8AE','#9CAF88','#E8CFC7'],rev:['«مانتویی که دوخت خیلی راحت بود.» (الهام ک.)']},
+ {n:'آقای نیما',s:'کت و دامن',yrs:11,skills:['کت و دامن','لباس رسمی','دوخت کلاسیک'],area:'تهران، مناطق ۱ تا ۴',ph:'۰۹۱۲-۰۰۰-۰۰۰۳',ig:'@nima.tailor',r:'۴٫۶',cnt:'۴۱',days:12,c:'#E9DFC9',work:['#D9C8AE','#E9DFC9','#9CAF88'],rev:['«دوخت کت و دامن حرفه‌ای بود.» (مریم ح.)']}
+];
+var NEED=3;
+var S={step:0,view:null,photo:null,fab:0,store:0,tailor:0,busy:false,prog:0,filter:'همه',timer:null,delay:null};
+
+function head(){return '<div class="r"><div class="logo"><b>P</b>Parchino</div><div class="step">مرحله‌ی '+fa(S.step+1)+' از ۴</div></div>'}
+function back(){return '<button class="back" data-a="back">→ بازگشت</button>'}
+function stars(r,c){return '<span class="t" style="color:#7A5E1E">★ '+r+(c?' <span class="d">('+c+' نظر)</span>':'')+'</span>'}
+var NOTE='<div class="note">اطلاعات این صفحه (نشانی، تلفن، آیدی و نظرات) فرضی و فقط برای نمایش در نمونه‌ی تبلیغاتی است.</div>';
+
+/* ---------- مرحله ۱ ---------- */
+function s0(){
+ var h=head()+'<div class="c"><h1>لباس دلخواهت را انتخاب کن</h1><div class="sub">عکس مدل لباس را از گالری گوشی انتخاب کن تا هوش مصنوعی پارچه‌ی مناسب را پیشنهاد دهد.</div></div>';
+ if(!S.photo){
+  h+='<div class="c drop"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#5F6B55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg><div class="d" style="font-size:13px">هنوز عکسی انتخاب نشده است</div><button class="btn" style="margin-top:4px" data-a="pick">انتخاب عکس از گالری</button><button class="pill" data-a="sample">یا استفاده از عکس نمونه</button></div>';
+  h+='<button class="btn" disabled>مقایسه‌ی قیمت و موجودی فروشگاه‌ها</button>';
+  return h;
+ }
+ h+='<img class="photo" src="'+S.photo+'" alt="عکس لباس انتخاب‌شده"><div class="r" style="justify-content:flex-start"><button class="pill" data-a="pick">تغییر عکس</button><button class="pill dng" data-a="remove">حذف عکس</button></div><div class="t" style="font-size:16px">✦ پیشنهاد هوش مصنوعی</div>';
+ if(S.busy){
+  h+='<div class="c" style="align-items:center;gap:12px;padding:24px 0"><div class="spin"></div><div class="d" style="font-size:13px">در حال تحلیل مدل لباس...</div></div>';
+ }else{
+  fabrics.forEach(function(f,i){
+   h+='<div class="card up'+(S.fab==i?' sel':'')+'" style="animation-delay:'+(i*90)+'ms" data-a="fab" data-i="'+i+'"><div class="sw" style="background:'+f.c+'"></div><div class="c" style="flex:1"><div class="t">'+f.n+'</div><div class="d">'+f.d+'</div></div>'+(f.tag?'<div class="tag">'+f.tag+'</div>':'')+'</div>';
+  });
+ }
+ h+='<button class="btn" data-a="next"'+(S.busy?' disabled':'')+'>مقایسه‌ی قیمت و موجودی فروشگاه‌ها</button>';
+ return h;
+}
+
+/* ---------- مرحله ۲ ---------- */
+function s1(){
+ var f=fabrics[S.fab];
+ var cheapest=0;stores.forEach(function(s,i){if(s.m>=NEED&&s.p<stores[cheapest].p)cheapest=i});
+ var h=head()+back()+'<div class="c"><h1>فروشگاه‌های پارچه</h1><div class="sub">'+f.n+'، قیمت هر متر و موجودی لحظه‌ای. برای دیدن پروفایل، روی فروشگاه بزن.</div></div>';
+ stores.forEach(function(s,i){
+  var ok=s.m>=NEED;
+  h+='<div class="card col up'+(S.store==i?' sel':'')+(ok?'':' dis')+'" style="animation-delay:'+(i*90)+'ms" data-a="openstore" data-i="'+i+'"><div class="r"><div class="t">'+s.n+'</div>'+(i==cheapest?'<div class="tag">ارزان‌ترین</div>':(s.fast?'<div class="tag" style="background:#E8CFC7">ارسال سریع</div>':''))+'</div><div class="r">'+stars(s.r,s.cnt)+'<div class="d">'+fa(s.yrs)+' سال سابقه</div></div><div class="r"><div class="c"><div class="d">قیمت هر متر</div><div class="p">'+money(s.p*f.f)+'</div></div>'+(ok?'<div class="ok">موجود، '+fa(s.m)+' متر</div>':'<div class="low">موجودی کافی نیست</div>')+'</div><div class="d" style="color:#33402E">مشاهده‌ی پروفایل فروشگاه ←</div></div>';
+ });
+ h+='<button class="btn" data-a="next">ادامه با '+stores[S.store].n+'</button>';
+ return h;
+}
+function storeView(i){
+ var s=stores[i],f=fabrics[S.fab],ok=s.m>=NEED;
+ var h=head()+'<button class="back" data-a="closeview">→ بازگشت به فروشگاه‌ها</button>'+
+ '<div class="r rs"><div class="av" style="background:#B9C7A8;width:56px;height:56px;font-size:22px;font-weight:800;color:#26301F">'+s.n.split('‌ی ')[1][0]+'</div><div class="c"><h1 style="font-size:20px">'+s.n+'</h1>'+stars(s.r,s.cnt)+'</div></div>'+NOTE+
+ '<div class="card col static" style="gap:6px"><div class="row"><i>نشانی</i><span>'+s.addr+'</span></div><div class="row"><i>تلفن</i><span>'+s.ph+'</span></div><div class="row"><i>اینستاگرام</i><span dir="ltr">'+s.ig+'</span></div><div class="row"><i>سابقه</i><span>'+fa(s.yrs)+' سال فعالیت</span></div></div>'+
+ '<div class="hd">درباره‌ی فروشگاه</div><div class="d" style="color:#33402E">'+s.about+'</div>'+
+ '<div class="hd">پارچه‌های موجود</div><div class="chips">'+s.types.map(function(x){return '<span class="chip">'+x+'</span>'}).join('')+'</div>'+
+ '<div class="card col static"><div class="d">'+f.n+'، قیمت هر متر</div><div class="r"><div class="p">'+money(s.p*f.f)+'</div>'+(ok?'<div class="ok">موجود، '+fa(s.m)+' متر</div>':'<div class="low">فقط '+fa(s.m)+' متر موجود است</div>')+'</div></div>'+
+ '<div class="hd">نظرات مشتریان</div>'+s.rev.map(function(x){return '<div class="rev">'+x+'</div>'}).join('')+
+ '<button class="btn" data-a="selstore" data-i="'+i+'"'+(ok?'':' disabled')+'>'+(ok?'انتخاب این فروشگاه':'موجودی کافی نیست')+'</button>';
+ return h;
+}
+
+/* ---------- مرحله ۳ ---------- */
+function s2(){
+ var h=head()+back()+'<div class="c"><h1>خیاط مطمئن را انتخاب کن</h1><div class="sub">برای دیدن رزومه‌ی کامل، روی خیاط بزن.</div></div><div class="r rs" style="gap:8px;flex-wrap:wrap">';
+ ['همه','لباس مجلسی','پیراهن روزمره'].forEach(function(x){h+='<button class="pill'+(S.filter==x?' on':'')+'" data-a="filter" data-v="'+x+'">'+x+'</button>'});
+ h+='</div>';
+ tailors.forEach(function(t,i){
+  if(S.filter=='لباس مجلسی'&&t.s.indexOf('مجلسی')<0)return;
+  if(S.filter=='پیراهن روزمره'&&t.s.indexOf('پیراهن')<0&&t.s.indexOf('روزمره')<0)return;
+  h+='<div class="card col up'+(S.tailor==i?' sel':'')+'" data-a="opentailor" data-i="'+i+'"><div class="r rs">'+person(t.c)+'<div class="c" style="flex:1"><div class="t">'+t.n+'</div><div class="d">تخصص: '+t.s+'</div></div>'+stars(t.r)+'</div><div class="r"><div class="d">'+fa(t.yrs)+' سال سابقه · تحویل حدود '+fa(t.days)+' روز</div>'+(t.best?'<div class="tag">پیشنهاد پارچینو</div>':'')+'</div><div class="d" style="color:#33402E">مشاهده‌ی رزومه ←</div></div>';
+ });
+ h+='<button class="btn" data-a="next">ادامه با '+tailors[S.tailor].n+'</button>';
+ return h;
+}
+function tailorView(i){
+ var t=tailors[i];
+ var h=head()+'<button class="back" data-a="closeview">→ بازگشت به خیاط‌ها</button>'+
+ '<div class="r rs">'+person(t.c).replace('width="52" height="52"','width="64" height="64"').replace('class="av"','class="av" style="width:64px;height:64px;background:'+t.c+'"').replace('style="background:'+t.c+'"','')+'<div class="c"><h1 style="font-size:20px">'+t.n+'</h1><div class="d">تخصص: '+t.s+'</div>'+stars(t.r,t.cnt)+'</div></div>'+NOTE+
+ '<div class="card col static" style="gap:6px"><div class="row"><i>سابقه‌ی کار</i><span>'+fa(t.yrs)+' سال</span></div><div class="row"><i>محدوده</i><span>'+t.area+'</span></div><div class="row"><i>تلفن</i><span>'+t.ph+'</span></div><div class="row"><i>آیدی</i><span dir="ltr">'+t.ig+'</span></div><div class="row"><i>زمان تحویل</i><span>حدود '+fa(t.days)+' روز</span></div></div>'+
+ '<div class="hd">مهارت‌ها</div><div class="chips">'+t.skills.map(function(x){return '<span class="chip">'+x+'</span>'}).join('')+'</div>'+
+ '<div class="hd">نمونه‌کارها</div><div class="scroll-x">'+t.work.map(function(c,k){return '<div class="work" style="background:'+c+'">'+dress('#F5EFE0',44)+'<span>نمونه‌کار '+fa(k+1)+'</span></div>'}).join('')+'</div>'+
+ '<div class="hd">نظرات مشتریان</div>'+t.rev.map(function(x){return '<div class="rev">'+x+'</div>'}).join('')+
+ '<button class="btn" data-a="seltailor" data-i="'+i+'">انتخاب این خیاط</button>';
+ return h;
+}
+
+/* ---------- مرحله ۴ ---------- */
+function s3(){
+ var f=fabrics[S.fab],st=stores[S.store],t=tailors[S.tailor];
+ var labels=['ثبت سفارش','ارسال پارچه به خیاط','دوخت لباس','تحویل لباس'];
+ var h=head()+'<div class="c hero"><div class="av" style="width:56px;height:56px;background:#9CAF88;font-size:28px;font-weight:800">✓</div><div class="t" style="font-size:20px">سفارشت ثبت شد</div><div class="sub" style="font-size:13px">پارچه و خیاط انتخاب شدند و مراحل دوخت شروع می‌شود.</div></div>'+
+ '<div class="card col static" style="padding:16px;gap:12px"><div class="r rs">'+(S.photo?'<img src="'+S.photo+'" alt="" style="width:46px;height:58px;object-fit:cover;border-radius:10px">':'')+'<div class="c"><div class="d">مدل لباس</div><div class="t" style="font-size:14px">طبق عکس انتخاب‌شده</div></div></div><div class="r"><div class="d">پارچه</div><div class="t" style="font-size:14px">'+f.n+'، '+fa(NEED)+' متر</div></div><div class="r"><div class="d">فروشگاه</div><div class="t" style="font-size:14px">'+st.n+'</div></div><div class="r"><div class="d">خیاط</div><div class="t" style="font-size:14px">'+t.n+'</div></div><div class="r"><div class="d">مجموع پارچه</div><div class="t" style="font-size:14px">'+money(st.p*f.f*NEED)+'</div></div></div>'+
+ '<div class="t" style="font-size:16px">وضعیت سفارش</div>';
+ labels.forEach(function(l,i){
+  var cls=i<S.prog?'done':(i==S.prog?'now':'');
+  h+='<div class="r rs"><div class="dot '+cls+'">'+(i<S.prog?'✓':'')+'</div><div class="'+(i<=S.prog?'t':'d')+'" style="font-size:14px">'+l+(i==S.prog&&i<3?' (در حال انجام)':'')+'</div></div>';
+ });
+ h+='<button class="btn" data-a="restart">شروع دوباره</button>';
+ return h;
+}
+
+/* ---------- منطق ---------- */
+function analyze(){
+ S.busy=true;draw();
+ clearTimeout(S.delay);
+ S.delay=setTimeout(function(){S.busy=false;if(S.step==0)quiet()},1300);
+}
+function html(){
+ if(S.step==1&&S.view!==null)return storeView(S.view);
+ if(S.step==2&&S.view!==null)return tailorView(S.view);
+ return [s0,s1,s2,s3][S.step]();
+}
+function draw(){document.getElementById('app').innerHTML='<div class="scr" id="scr">'+html()+'</div>'}
+function quiet(){
+ var old=document.getElementById('scr');var y=old?old.scrollTop:0;
+ document.getElementById('app').innerHTML='<div class="scr q" id="scr" style="animation:none">'+html()+'</div>';
+ document.getElementById('scr').scrollTop=y;
+}
+function go(n){
+ clearInterval(S.timer);S.view=null;S.step=n;
+ if(n==0){if(S.photo)analyze();else draw();return}
+ if(n==3){
+  S.prog=0;
+  S.timer=setInterval(function(){if(S.prog<3){S.prog++;if(S.step==3)quiet()}else clearInterval(S.timer)},2000);
+ }
+ draw();
+}
+function setPhoto(u){S.photo=u;S.view=null;analyze()}
+document.getElementById('pick').addEventListener('change',function(e){
+ var f=e.target.files&&e.target.files[0];if(!f)return;
+ var rd=new FileReader();
+ rd.onload=function(){setPhoto(rd.result)};
+ rd.readAsDataURL(f);
+ e.target.value='';
+});
+document.getElementById('app').addEventListener('click',function(e){
+ var el=e.target.closest('[data-a]');if(!el)return;
+ var a=el.dataset.a,i=+el.dataset.i;
+ if(a=='pick')document.getElementById('pick').click();
+ else if(a=='sample')setPhoto(SAMPLE);
+ else if(a=='remove'){clearTimeout(S.delay);S.photo=null;S.busy=false;quiet()}
+ else if(a=='fab'){S.fab=i;quiet()}
+ else if(a=='openstore'||a=='opentailor'){S.view=i;draw()}
+ else if(a=='closeview'){S.view=null;draw()}
+ else if(a=='selstore'){S.store=i;S.view=null;draw()}
+ else if(a=='seltailor'){S.tailor=i;S.view=null;draw()}
+ else if(a=='filter'){S.filter=el.dataset.v;quiet()}
+ else if(a=='next')go(S.step+1);
+ else if(a=='back')go(S.step-1);
+ else if(a=='restart'){S.photo=null;S.fab=0;S.store=0;S.tailor=0;S.filter='همه';go(0)}
+});
+draw();
+</script>
+</body>
+</html>
